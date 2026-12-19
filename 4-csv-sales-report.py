@@ -104,7 +104,7 @@ def load_products(file_dir):
         sales_report.write("="*32)
         sales_report.write("\n" + " "*10 + "SALES REPORT")
         sales_report.write("\n" + "="*32)
-    print(f"Report file created in {output_dir}")
+    print(f"Report file created in {report_file}")
     #Return the products
     return correct_products
 
@@ -117,7 +117,7 @@ def write_rejected_rows(rejected_products):
 
 # The total Revenue, Sales Records, Units Sold
 def total_performance(products):
-    with open(output_dir, mode='a', encoding='utf-8') as sales_report:
+    with open(report_file, mode='a', encoding='utf-8') as sales_report:
         if not products:
             sales_report.write("\nNo valid products to compare.")
             return
@@ -127,11 +127,11 @@ def total_performance(products):
         sales_report.write(f"\nTotal Sales Records: {len(products)}")
         sales_report.write(f"\nTotal Units Sold: {sum(x['quantity'] for x in products)}")
         sales_report.write(f"\nTotal Revenue: ${sum(y['quantity'] * y['price'] for y in products):.2f}")
-    print(f"total performance was saved in {output_dir}")
+    print(f"total performance was saved in {report_file}")
 
 # Individual Product performance
 def product_performance(products):
-    with open(output_dir, mode='a', encoding='utf-8') as sales_report:
+    with open(report_file, mode='a', encoding='utf-8') as sales_report:
         if not products:
             sales_report.write("\n\nPRODUCT PERFORMANCE\nNo valid products to show.")
             return
@@ -156,11 +156,11 @@ def product_performance(products):
             sales_report.write(f"\n\n{unit['name']}")
             sales_report.write(f"\n  Unit Sold: {unit['quantity']}")
             sales_report.write(f"\n  Total Revenue: ${unit['total_revenue']:.2f}")
-    print(f"individual product performances were saved in {output_dir}")
+    print(f"individual product performances were saved in {report_file}")
     return all_units
 
 def top_performance(products):
-    with open({output_dir}, mode='a', encoding='utf-8') as sales_report:
+    with open(report_file, mode='a', encoding='utf-8') as sales_report:
         if not products:
             sales_report.write("\n\nTOP PERFORMERS\nNo products available.")
             return
@@ -178,10 +178,10 @@ def top_performance(products):
         sales_report.write("\n" + "-"*32)
         sales_report.write(f"\n  Most Units Sold: {top_sold_names} ({most_sold} units)")
         sales_report.write(f"\n  Highest Revenue: {top_revenue_names} (${highest_revenue:,.2f})")
-    print(f"top performances were saved in {output_dir}")
+    print(f"top performances were saved in {report_file}")
     
 def daily_revenue(products):
-    with open(output_dir, mode='a', encoding='utf-8') as sales_report:
+    with open(report_file, mode='a', encoding='utf-8') as sales_report:
         if not products:
             sales_report.write("\n\nDAILY REVENUE\nNo valid products to show.")
             return
@@ -205,8 +205,8 @@ def daily_revenue(products):
 
         sales_report.write("\n\n" + "="*32)
         sales_report.write(f"\nReport generated successfully on {date.today().isoformat()}")
-    print(f"daily revenue was saved in {output_dir}")
-    print(f"You can check the full result in {output_dir}")
+    print(f"daily revenue was saved in {report_file}")
+    print(f"You can check the full result in {report_file}")
 
 
 all_products = load_products(input_file)
