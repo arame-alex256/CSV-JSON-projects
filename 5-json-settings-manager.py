@@ -50,21 +50,19 @@ try:
         show_summary = file_data.get("show_summary")
 
         # Check if the name is empty
-        if not app_name:
+        if app_name is None or app_name == "":
             app_name = DEFAULT_SETTINGS["app_name"]
             has_error = True
 
         # Check if the low stock threshold is empty or not number or negative
-        if low_stock_threshold is None or low_stock_threshold == "" or type(low_stock_threshold) == float:
+        if type(low_stock_threshold) is float:
+            low_stock_threshold = int(low_stock_threshold)
+        
+        if type(low_stock_threshold) is not int:
             low_stock_threshold = DEFAULT_SETTINGS["low_stock_threshold"]
             has_error = True
 
-        try:
-            low_stock_threshold = int(low_stock_threshold)
-            if low_stock_threshold < 0:
-                low_stock_threshold = DEFAULT_SETTINGS["low_stock_threshold"]
-                has_error = True
-        except ValueError:
+        if low_stock_threshold < 0:
             low_stock_threshold = DEFAULT_SETTINGS["low_stock_threshold"]
             has_error = True
 
@@ -133,11 +131,11 @@ try:
                     print("Please enter a valid number low stock threshold")
                 else:
                     try:
-                        lst_input = int(lst_input)
-                        if int(lst_input) < 0:
+                        int_input = int(lst_input)
+                        if int_input < 0:
                             print("Please enter a positive number for low stock threshold")
                         else:
-                            current_settings["low_stock_threshold"] = int(lst_input)
+                            current_settings["low_stock_threshold"] = int_input
                             update()
                             break
                     except ValueError:
@@ -150,18 +148,18 @@ try:
                 if not yesno:
                     print("Please enter an input")
                 else:
-                    if yesno.strip().lower() == "yes":
+                    if yesno.strip().lower() == "yes" or yesno.strip().lower() == "y":
                         current_settings["show_summary"] = True
                         update()
                         break
-                    elif yesno.strip().lower() == "no":
+                    elif yesno.strip().lower() == "no" or yesno.strip().lower() == "n":
                         current_settings["show_summary"] = False
                         update()
                         break
                     else:
                         print("Please enter either yes or no")
 
-        # Quie
+        # Quit
         elif user_input == '5':
             print("Good bye!")
             break
