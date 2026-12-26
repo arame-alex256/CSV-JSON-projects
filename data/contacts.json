@@ -1,6 +1,14 @@
-{
+[
+    {
     "id": 1,
     "name": "Example Name",
     "email": "unkown@example.com",
-    "tags": ["customer", "Tag2"]
-}
+    "tags": ["customer", "Tag1"]
+    },
+    {
+        "id": 2,
+        "name": "Example Name 2",
+        "email": "unkown@example2.com",
+        "tags": ["customer", "Tag2"]
+    }
+]
