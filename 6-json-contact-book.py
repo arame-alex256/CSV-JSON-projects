@@ -6,29 +6,68 @@ from os import mkdir
 input_dir = Path("data")
 input_file = input_dir / "contacts.json"
 
+contact_list = []
+
 # Creates the dir and file if the file/folder doesn't exist
 if Path.is_file(input_file) is False:
     mkdir(input_dir)
-    with open(input_file, 'w', encoding="utf-8")  as file:
-        file.write("{}")
+    with open(input_file, 'w', encoding="utf-8") as file:
+        file.write("[]")
 
 # Load all Contacts
 def load_contacts():
     # If the JSON File is empty
     try:
-        with open (input_file, 'r', encoding="utf-8")  as file:
+        with open (input_file, 'r', encoding="utf-8") as file:
          # Load the JSON File as a dict
             contacts = json.load(file)
+
+            contact_counter = 1
+            # Loop through Contacts
+            for contact in contacts:
+                # Define Unique ID
+                contact_id = contact_counter
+                contact_counter += 1
+                
+                # Verify Name
+                if not contact["name"]:
+                    contact_name = "Unkown Name"
+                if type(contact["name"]) != str:
+                    contact_name = (str(contact["name"]) or "").strip()
+                else:
+                    contact_name = (contact["name"] or "").strip()
+                
+                # Verify Email
+                if not contact["email"]:
+                    contact_email = "Unkown@Email.com"
+                if type(contact["email"]) != str:
+                    contact_email = (str(contact["email"]) or "").strip()
+                else:
+                    contact_email = (contact["email"] or "").strip()
+                
+                # Verify Tags Lists
+                if not contact["tags"] or type(contact["tags"]) != list:
+                    contact_tags = ["Tag"]
+                else:
+                    contact_tags = contact["tags"]
+                
+                contact_list.append({
+                    "id": contact_id,
+                    "name": contact_name,
+                    "email": contact_email,
+                    "tags": contact_tags
+                })
+
             # If there are no contacts
             if not contacts:
                 contacts = "There Are No Contacts, Add One."
     # Handle a JSON file with white space
     except json.JSONDecodeError:
-        with open(input_file, 'w', encoding="utf-8")  as file:
-            file.write("{}")
+        with open(input_file, 'w', encoding="utf-8") as file:
+            file.write("[]")
         contacts = "There Are No Contacts, Add One."
     
-    return contacts
+    return contact_list
 
 # Main program
 def main():
