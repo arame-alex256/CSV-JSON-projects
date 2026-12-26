@@ -14,6 +14,11 @@ if Path.is_file(input_file) is False:
     with open(input_file, 'w', encoding="utf-8") as file:
         file.write("[]")
 
+# Rewrite all Contacts
+def save():
+    with open (input_file, 'w', encoding="utf-8") as file:
+        json.dump(contact_list, file, indent=4)
+
 # Load all Contacts
 def load_contacts():
     # If the JSON File is empty
@@ -67,6 +72,7 @@ def load_contacts():
             file.write("[]")
         contacts = "There Are No Contacts, Add One."
     
+    save()
     return contact_list
 
 # Main program
