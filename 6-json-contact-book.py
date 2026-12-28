@@ -78,8 +78,26 @@ def load_contacts():
 # Main program
 def main():
     contacts = load_contacts()
-    print(contacts)
+    
+    # Run the program
+    while True:
+        print("\nWelcome to Contact Book Manger!")
+        print("Select a Number to progress further")
 
+        print("\n1- List all of the Contacts")
+        print("2- Add Contacts")
+        print("3- Update an existing Contact")
+        print("4- Delete a Contact")
+        print("5- Search a Contact")
+        print("6- Quit")
+
+        user_input = input("\nEnter choice number: ")
+        # Operations
+        if user_input == "6":
+            print("Bye!")
+            break
+        else:
+            print("Please Select a Number from 1 to 6")
 
 if __name__ == "__main__":
     main()
