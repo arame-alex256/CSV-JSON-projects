@@ -81,6 +81,67 @@ def list_contacts(contacts):
     else:
         print("There Are No Contacts, Add One.")
 
+
+# Add New Contact
+def add_contact(contacts):
+    while True:
+        if contacts:
+            contact_id = max(contact["id"] for contact in contacts) + 1
+        else:
+            contact_id = 1
+
+        all_tags = []
+        while True:
+            # Name Input
+            name_inp = input("Enter Contact Name: ").strip()
+            if not name_inp:
+                print("Please enter a valid name")
+            else:
+                break
+
+        while True:
+            # Email Input
+            email_inp = input("Enter Contact Email: ").strip()
+            if not email_inp:
+                print("Please enter a valid Email")
+            else:
+                break
+
+        # tags Inputs
+        adding_tags = True
+        while adding_tags:
+            tag_input = input("Enter a tag: ").strip()
+            if not tag_input:
+                print("Please enter a valid tag name")
+                continue
+
+            all_tags.append(tag_input)
+            while True:
+                yesno = input("Do you want to add more tags? yes/no: ").strip().lower()
+                if yesno in ("yes", "y"):
+                    break
+                if yesno in ("no", "n"):
+                    adding_tags = False
+                    break
+                print("Please enter either yes or no")
+
+        contacts.append({
+            "id": contact_id,
+            "name": name_inp,
+            "email": email_inp,
+            "tags": all_tags
+        })
+        save()
+        print(f"Contact '{name_inp}' added.")
+
+        while True:
+            final_inp = input("Do you want to add more contacts? yes/no: ").strip().lower()
+            if final_inp in ("yes", "y"):
+                break
+            if final_inp in ("no", "n"):
+                return
+            print("Please enter either yes or no")
+
 # Main program
 def main():
     contacts = load_contacts()
@@ -102,8 +163,11 @@ def main():
         if user_input == "1":
             list_contacts(contacts)
             input("\npress enter to continue")
+        
+        elif user_input == "2":
+            add_contact(contacts)
 
-        if user_input == "6":
+        elif user_input == "6":
             print("Bye!")
             break
         else:

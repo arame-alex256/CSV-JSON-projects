@@ -1,19 +1,19 @@
 [
     {
         "id": 1,
-        "name": "Name",
-        "email": "Email",
+        "name": "Contact 1",
+        "email": "Rmal",
         "tags": [
-            "TAG"
+            "tag1",
+            "tag2"
         ]
     },
     {
         "id": 2,
-        "name": "Example Name 2",
-        "email": "unkown@example2.com",
+        "name": "Contact 2.2",
+        "email": "Email Adress",
         "tags": [
-            "customer",
-            "Tag2"
+            "tag 33"
         ]
     }
 ]
