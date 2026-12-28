@@ -75,6 +75,13 @@ def load_contacts():
     save()
     return contact_list
 
+# List all of the contacts
+def list_contacts(contacts):
+    for contact in contacts:
+        print(f"\nContact Name: {contact["name"]}")
+        print(f"Contact Email: {contact["email"]}")
+        print(f"Tags: {", ".join(str(tag) for tag in contact["tags"])}")
+
 # Main program
 def main():
     contacts = load_contacts()
@@ -93,6 +100,10 @@ def main():
 
         user_input = input("\nEnter choice number: ")
         # Operations
+        if user_input == "1":
+            list_contacts(contacts)
+            input("\npress enter to continue")
+
         if user_input == "6":
             print("Bye!")
             break
