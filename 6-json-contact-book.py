@@ -63,24 +63,23 @@ def load_contacts():
                     "tags": contact_tags
                 })
 
-            # If there are no contacts
-            if not contacts:
-                contacts = "There Are No Contacts, Add One."
     # Handle a JSON file with white space
     except json.JSONDecodeError:
         with open(input_file, 'w', encoding="utf-8") as file:
             file.write("[]")
-        contacts = "There Are No Contacts, Add One."
     
     save()
     return contact_list
 
 # List all of the contacts
 def list_contacts(contacts):
-    for contact in contacts:
-        print(f"\nContact Name: {contact["name"]}")
-        print(f"Contact Email: {contact["email"]}")
-        print(f"Tags: {", ".join(str(tag) for tag in contact["tags"])}")
+    if contacts:
+        for contact in contacts:
+            print(f"\nContact Name: {contact["name"]}")
+            print(f"Contact Email: {contact["email"]}")
+            print(f"Tags: {", ".join(str(tag) for tag in contact["tags"])}")
+    else:
+        print("There Are No Contacts, Add One.")
 
 # Main program
 def main():
