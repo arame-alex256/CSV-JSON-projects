@@ -15,13 +15,5 @@
         "tags": [
             "tag 33"
         ]
-    },
-    {
-        "id": 3,
-        "name": "Contact 3",
-        "email": "email",
-        "tags": [
-            "a"
-        ]
     }
 ]

@@ -19,6 +19,16 @@ def save():
     with open (input_file, 'w', encoding="utf-8") as file:
         json.dump(contact_list, file, indent=4)
 
+# Update contacts
+def update(contacts):
+    contact_counter = 1
+    # Loop through Contacts
+    for contact in contacts:
+        # Define Unique ID
+        contact["id"] = contact_counter
+        contact_counter += 1
+    save()
+
 # Load all Contacts
 def load_contacts():
     # If the JSON File is empty
@@ -329,6 +339,53 @@ def update_contact(contacts):
         print("There are no contacts to Modify. Add one.")
         input("\npress enter to continue")
 
+def delete_contact():
+    if contact_list:
+        # Last User ID
+        while True:
+            try:
+                max_id = max(contact["id"] for contact in contact_list)
+            except ValueError:
+                print("There are no contacts to Delete. Add one.")
+                input("\npress enter to continue")
+                break
+            while True:
+                user_id = input(f"Select a Contact from ID 1 to {max_id}: ").strip()
+                try: 
+                    # User ID - 1 = List Index 
+                    user_id = int(user_id) - 1 if int(user_id) > 0 else max_id
+                    current_contact = contact_list[user_id]
+                    break
+                except IndexError:
+                    print(f"Please enter a Number from 1 to {max_id}")
+                except ValueError:
+                    print(f"Please enter a Number from 1 to {max_id}")
+            
+            # Check if it want to Delete or Not
+            while True: 
+                final_inp = input(f"\nDo you want to delete {current_contact["name"]}? yes/no: ").strip().lower()
+                if final_inp in ("yes", "y"):
+                    contact_list.remove(current_contact)
+                    update(contact_list)
+                    print("Contact deleted successfully.") 
+                    break
+                if final_inp in ("no", "n"):
+                    break
+                print("Please enter either yes or no")
+            
+            # Check if it wants to delete more users
+            while True: 
+                final_inp = input(f"\nDo you want to delete more contacts? yes/no: ").strip().lower()
+                if final_inp in ("yes", "y"):
+                    break
+                if final_inp in ("no", "n"):
+                    return
+                print("Please enter either yes or no")
+            
+    else:
+        print("There are no contacts to Delete. Add one.")
+        input("\npress enter to continue")
+
 
 # Main program
 def main():
@@ -357,6 +414,9 @@ def main():
         
         elif user_input == "3":
             update_contact(contacts)
+        
+        elif user_input == "4":
+            delete_contact()
 
         elif user_input == "6":
             print("Bye!")
