@@ -91,6 +91,7 @@ def list_contacts(contacts):
             print(f"Tags: {", ".join(str(tag) for tag in contact["tags"])}")
     else:
         print("There Are No Contacts, Add One.")
+        input("\npress enter to continue")
 
 
 # Add New Contact
@@ -386,6 +387,59 @@ def delete_contact():
         print("There are no contacts to Delete. Add one.")
         input("\npress enter to continue")
 
+def search_contact(contacts):
+    if contacts:
+        while True:
+            search = input("Enter a Contact name to search: ").strip().lower()
+            if not search:
+                print("Search Something.")
+                continue
+            
+            # Save all of the Contacts on this list
+            Result = []
+            for contact in contacts:
+                if search in contact["name"].strip().lower():
+                    Result.append(contact)
+                    continue
+            try:
+                length_result = len(Result)
+            except ValueError:
+                length_result = 0
+
+            # More than one contact
+            if length_result > 1:
+                print(f"\n{length_result} Contacts were found with this name")
+                for contact in Result:
+                    print(f"\nContact ID: {contact["id"]}")
+                    print(f"Contact Name: {contact["name"]}")
+                    print(f"Contact Email: {contact["email"]}")
+                    print(f"Tags: {", ".join(str(tag) for tag in contact["tags"])}")
+
+            # One Contact
+            elif length_result == 1:
+                print("\n1 Contact was found with this name")
+                print(f"\nContact ID: {Result[0]["id"]}")
+                print(f"Contact Name: {Result[0]["name"]}")
+                print(f"Contact Email: {Result[0]["email"]}")
+                print(f"Tags: {", ".join(str(tag) for tag in Result[0]["tags"])}")
+            
+            # No contact
+            else:
+                print("No contact was found with this name")
+            
+            # Check if it wants to search more users
+            while True: 
+                final_inp = input(f"\nDo you want to search more contacts? yes/no: ").strip().lower()
+                if final_inp in ("yes", "y"):
+                    break
+                if final_inp in ("no", "n"):
+                    return
+                print("Please enter either yes or no")
+            
+    else:
+        print("There are no contacts to Search. Add one.")
+        input("\npress enter to continue")
+
 
 # Main program
 def main():
@@ -417,6 +471,9 @@ def main():
         
         elif user_input == "4":
             delete_contact()
+        
+        elif user_input == "5":
+            search_contact(contacts)
 
         elif user_input == "6":
             print("Bye!")
