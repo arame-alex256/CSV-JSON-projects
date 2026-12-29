@@ -99,6 +99,27 @@ A user terminal project, allows user to open a JSON file and change its settings
 - Only allows yes or no as a valid input for show summary setting
 - If the user's input is invalid, runs untill it gets a valid input
 
+### Project 6: JSON Contact Manager
+
+A CRUD Application that uses JSON to create new contacts, list existing contacts, update and delete contacts.
+
+- Uses JSON File to store Contacts Data
+- Generates Uniqe ID for each Contact
+- Creates the JSON File if it doesn't exist
+- Validate the JSON Data and save them into an existing List
+- Save the final corrected data back to the JSON File
+- Save `[]` if the File is empty or corrupt
+- List contacts with their settings (ID, Name, Email and all of the Tags)
+- Add new Contacts to JSON File
+- Can add multiple contacts in one setting
+- Update an existing contacts value
+- Includes a section for updating contac's tags 
+- including adding new tags, deleting tags, and clearing all of the tags and replacing them
+- Can edit multiple contacts in one setting
+- Can Delete an existing contact by ID, and asks for permission
+- Can search for Contacts by their name in JSON File
+- A Terminal Based Program
+
 ## Technologies
 
 - Python 3
@@ -109,6 +130,7 @@ A user terminal project, allows user to open a JSON file and change its settings
 - Built-in `math` module
 - Built-in `date` and `datetime` modules
 - Built-in `defaultdict` module
+- Built-in `os` module
 
 ## Project Status
 
