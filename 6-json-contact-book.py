@@ -75,7 +75,8 @@ def load_contacts():
 def list_contacts(contacts):
     if contacts:
         for contact in contacts:
-            print(f"\nContact Name: {contact["name"]}")
+            print(f"\nContact ID: {contact["id"]}")
+            print(f"Contact Name: {contact["name"]}")
             print(f"Contact Email: {contact["email"]}")
             print(f"Tags: {", ".join(str(tag) for tag in contact["tags"])}")
     else:
@@ -142,6 +143,77 @@ def add_contact(contacts):
                 return
             print("Please enter either yes or no")
 
+def update_contact(contacts):
+    if contacts:
+        # Last User ID
+        max_id = max(contact["id"] for contact in contacts)
+        Edit = True
+
+        while Edit:
+            while True:
+                user_id = input(f"Select a Contact from ID 1 to {max_id}: ")
+                try: 
+                    # User ID - 1 = List Index 
+                    user_id = int(user_id) - 1 if int(user_id) > 0 else max_id
+                    current_contact = contacts[user_id]
+                    break
+                except IndexError:
+                    print(f"Please enter a Number from 1 to {max_id}")
+                except ValueError:
+                    print(f"Please enter a Number from 1 to {max_id}")
+            while True:  
+                # Settings 
+                    print(f"\n1- Name: {current_contact['name']}")
+                    print(f"2- Email: {current_contact['email']}")
+                    print(f"3- Tags: {", ".join(str(tag) for tag in current_contact["tags"])}")
+                    print("4- End editing\n")
+                    setting_id = input("Select a number for the setting you want to change: ").strip()
+
+                    # Name Input
+                    if setting_id == "1":
+                        while True:
+                            name_inp = input("Enter Contact Name: ").strip()
+                            if not name_inp:
+                                print("Please enter a valid name")
+                            else:
+                                current_contact["name"] = name_inp
+                                break
+                    
+                    # Email Input
+                    elif setting_id == "2":
+                        while True:
+                            email_inp = input("Enter Contact Email: ").strip()
+                            if not email_inp:
+                                print("Please enter a valid Email")
+                            else:
+                                current_contact["email"] = email_inp
+                                break
+                    
+                    # Exit and Current setting of Contact 
+                    elif setting_id == "4":
+                        print(f"\nCurrent Settings of contact {current_contact["name"]}")
+                        print(f"Contact ID: {current_contact["id"]}")
+                        print(f"Contact Email: {current_contact["email"]}")
+                        print(f"Tags: {", ".join(str(tag) for tag in current_contact["tags"])}")
+                        break
+                    else:
+                        print("Select a Number from 1 to 4")
+            
+            # Final Question
+            while True:
+                final_inp = input("\nDo you want to edit more contacts? yes/no: ").strip().lower()
+                if final_inp in ("yes", "y"):
+                    Edit = True
+                    break
+                if final_inp in ("no", "n"):
+                    Edit = False
+                    break
+                print("Please enter either yes or no")
+    else:
+        print("There are no contacts to Modify. Add one.")
+        input("\npress enter to continue")
+
+
 # Main program
 def main():
     contacts = load_contacts()
@@ -166,6 +238,9 @@ def main():
         
         elif user_input == "2":
             add_contact(contacts)
+        
+        elif user_input == "3":
+            update_contact(contacts)
 
         elif user_input == "6":
             print("Bye!")
