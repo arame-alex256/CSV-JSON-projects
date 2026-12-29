@@ -151,7 +151,7 @@ def update_contact(contacts):
 
         while Edit:
             while True:
-                user_id = input(f"Select a Contact from ID 1 to {max_id}: ")
+                user_id = input(f"Select a Contact from ID 1 to {max_id}: ").strip()
                 try: 
                     # User ID - 1 = List Index 
                     user_id = int(user_id) - 1 if int(user_id) > 0 else max_id
@@ -189,12 +189,128 @@ def update_contact(contacts):
                                 current_contact["email"] = email_inp
                                 break
                     
-                    # Exit and Current setting of Contact 
+                    # Tags Setting
+                    elif setting_id == "3":
+                        while True:
+                            print(f"\nCurrent Tags: {current_contact['tags']}")
+                            print("\n1. Add a tag")
+                            print("2. Remove a tag")
+                            print("3. Replace all tags")
+                            print("4. Back")
+
+                            choice = input("\nEnter your choice: ").strip()
+
+                            # Add tags
+                            if choice == "1":
+                                while True:
+                                    new_tag = input("Enter a new tag: ").strip()
+
+                                    if not new_tag:
+                                        print("Tag cannot be empty. Try again.")
+                                        continue
+
+                                    if any(tag.lower() == new_tag.lower() for tag in current_contact["tags"]):
+                                        print("This tag already exists. Enter a new one.")
+                                        continue
+
+                                    current_contact["tags"].append(new_tag)
+
+                                    while True:
+                                        answer = input("Do you want to add another tag? (y/n): ").strip().lower()
+
+                                        if answer in ("yes", "y"):
+                                            break
+                                        elif answer in ("no", "n"):
+                                            break
+                                        else:
+                                            print("Please enter yes/y or no/n.")
+
+                                    if answer in ("no", "n"):
+                                        break
+
+                            # Delete Tags
+                            elif choice == "2":
+                                while True:
+                                    tag_to_delete = input("Enter the tag you want to delete: ").strip()
+
+                                    if tag_to_delete not in current_contact["tags"]:
+                                        print("Tag not found. Try again.")
+                                        continue
+
+                                    while True:
+                                        answer = input(f"Are you sure you want to delete '{tag_to_delete}'? (y/n): ").strip().lower()
+
+                                        if answer in ("yes", "y"):
+                                            current_contact["tags"].remove(tag_to_delete)
+                                            print("Tag deleted successfully.")
+                                            break
+
+                                        elif answer in ("no", "n"):
+                                            break
+
+                                        else:
+                                            print("Please enter yes/y or no/n.")
+
+                                    break
+
+                           # Replace all tags (delete and add)
+                            elif choice == "3":
+                                while True:
+                                    answer = input("Do you want to delete all of the tags? (y/n): ").strip().lower()
+
+                                    if answer in ("yes", "y"):
+                                        current_contact["tags"].clear()
+                                        break
+
+                                    elif answer in ("no", "n"):
+                                        break
+
+                                    else:
+                                        print("Please enter yes/y or no/n.")
+
+                                if answer == "no" or answer == "n":
+                                    continue
+
+                                while True:
+                                    new_tag = input("Enter a new tag: ").strip()
+
+                                    if not new_tag:
+                                        print("Tag cannot be empty. Try again.")
+                                        continue
+
+                                    if any(tag.lower() == new_tag.lower() for tag in current_contact["tags"]):
+                                        print("This tag already exists. Enter a new one.")
+                                        continue
+
+                                    current_contact["tags"].append(new_tag)
+
+                                    while True:
+                                        answer = input("Do you want to add another tag? (y/n): ").strip().lower()
+
+                                        if answer in ("yes", "y"):
+                                            break
+                                        elif answer in ("no", "n"):
+                                            break
+                                        else:
+                                            print("Please enter yes/y or no/n.")
+
+                                    if answer in ("no", "n"):
+                                        break
+
+                            # Exit tags setting
+                            elif choice == "4":
+                                break
+
+                            else:
+                                print("Please enter a number between 1 and 4.")
+                    
+                    # Exit and Save Current setting of Contact 
                     elif setting_id == "4":
                         print(f"\nCurrent Settings of contact {current_contact["name"]}")
                         print(f"Contact ID: {current_contact["id"]}")
                         print(f"Contact Email: {current_contact["email"]}")
                         print(f"Tags: {", ".join(str(tag) for tag in current_contact["tags"])}")
+                        save()
                         break
                     else:
                         print("Select a Number from 1 to 4")
@@ -230,7 +346,7 @@ def main():
         print("5- Search a Contact")
         print("6- Quit")
 
-        user_input = input("\nEnter choice number: ")
+        user_input = input("\nEnter choice number: ").strip()
         # Operations
         if user_input == "1":
             list_contacts(contacts)
